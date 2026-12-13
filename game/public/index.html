@@ -284,6 +284,10 @@
 </div>
 
 <script src="config.js"></script>
+<script>
+  // Skins come from the main menu's loadout. Opening /play/ directly on a new browser goes there first.
+  try { if (!localStorage.getItem('valcrux.loadout.v1') && !location.hash.includes('lo=')) location.replace('/'); } catch {}
+</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
