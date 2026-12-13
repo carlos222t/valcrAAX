@@ -9,6 +9,7 @@ const dist = path.join(game, 'dist');
 const copy = (from, to) => fs.cpSync(path.join(game, from), path.join(dist, to), { recursive: true });
 
 fs.rmSync(dist, { recursive: true, force: true });
+copy('menu', '.');
 copy('public', 'play');
 copy('shared', 'shared');
 copy('server', 'server');

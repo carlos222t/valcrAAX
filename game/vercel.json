@@ -3,6 +3,5 @@
   "installCommand": "npm ci",
   "buildCommand": "node tools/build.js",
   "outputDirectory": "dist",
-  "trailingSlash": true,
-  "redirects": [{ "source": "/", "destination": "/play/", "permanent": false }]
+  "trailingSlash": true
 }

@@ -21,7 +21,7 @@ const ROUTES = [
   ['/shared/', path.join(__dirname, 'shared')],
   ['/server/', path.join(__dirname, 'server')],
   ['/lib/three/', path.join(__dirname, 'node_modules', 'three', 'build')],
-  ['/', path.join(__dirname, '..')], // the existing main menu (index.html, icon.png)
+  ['/', path.join(__dirname, 'menu')], // the main menu (index.html, icon.png)
 ];
 function serveFile(res, file) {
   fs.stat(file, (err, st) => {
@@ -32,12 +32,12 @@ function serveFile(res, file) {
 }
 const server = http.createServer((req, res) => {
   const url = decodeURIComponent((req.url || '/').split('?')[0]);
-  if (url === '/play' || (url === '/' && !fs.existsSync(path.join(__dirname, '..', 'index.html')))) { res.writeHead(302, { Location: '/play/' }); res.end(); return; }
+  if (url === '/play') { res.writeHead(302, { Location: '/play/' }); res.end(); return; }
   if (url === '/health') { res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }); res.end('{"ok":true}'); return; }
   for (const [prefix, dir] of ROUTES) {
     if (!url.startsWith(prefix)) continue;
     let rel = url.slice(prefix.length) || 'index.html';
-    if (prefix === '/' && rel !== 'index.html' && !/^[\w.-]+\.(png|ico|svg)$/.test(rel)) break; // only expose the menu files from the project root
+    if (prefix === '/' && rel !== 'index.html' && !/^[\w.-]+\.(png|ico|svg)$/.test(rel)) break; // only expose the menu files
     const file = path.normalize(path.join(dir, rel));
     if (!file.startsWith(dir)) break;
     return serveFile(res, file);
