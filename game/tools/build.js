@@ -1,11 +1,11 @@
-// Assembles the static site for Vercel into <repo>/dist.
+// Assembles the static site for Vercel into game/dist.
 // Set VALCRUX_WS_URL (for example wss://your-server.example.com/ws) to turn on online play.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const game = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dist = path.join(game, '..', 'dist');
+const dist = path.join(game, 'dist');
 const copy = (from, to) => fs.cpSync(path.join(game, from), path.join(dist, to), { recursive: true });
 
 fs.rmSync(dist, { recursive: true, force: true });

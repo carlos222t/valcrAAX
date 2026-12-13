@@ -21,6 +21,6 @@ Stop the server with Ctrl+C.
 - `server/bot.js` — practice bot. `public/` — Three.js client, HUD, Web Audio sounds.
 
 ## Deploy on Vercel
-`vercel.json` in the repo root builds the site; leave Root Directory empty in the Vercel project.
+`vercel.json` in this folder builds the site; set Root Directory to `game` in the Vercel project.
 Practice vs bot runs in the browser. For online 1v1, host `server.js` on a Node host and set
 `VALCRUX_WS_URL` (wss://.../ws) in Vercel, then redeploy.
