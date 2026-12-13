@@ -91,9 +91,9 @@ export class Match {
 
   startRound() {
     this.round++;
-    // rounds 1-4: first sides; rounds 5-8: swapped; round 9 (4-4): sudden death on the first sides
-    const r = this.round, first = this.firstAttacker;
-    this.attackerId = (r <= RULES.halfRounds || r > RULES.halfRounds * 2) ? first : this.opponent(first).id;
+    // attacker and defender trade places every round
+    const first = this.firstAttacker;
+    this.attackerId = this.round % 2 === 1 ? first : this.opponent(first).id;
     this.smokes = []; this.cans = []; this.orbs = []; this.trips = []; this.darts = [];
     this.core = { state: 'carried', pos: null, plant: 0, defuse: 0, checkpoint: 0, explodeAt: 0 };
     for (const p of this.players.values()) {
@@ -114,7 +114,7 @@ export class Match {
     }
     this.phase = 'buy';
     this.phaseEnd = this.now + RULES.buyTime;
-    this.broadcast({ t: 'round_start', round: this.round, attacker: this.attackerId, buyTime: RULES.buyTime, swapped: this.round === RULES.halfRounds + 1, sudden: this.round === RULES.halfRounds * 2 + 1 });
+    this.broadcast({ t: 'round_start', round: this.round, attacker: this.attackerId, buyTime: RULES.buyTime, swapped: this.round > 1, sudden: this.round === RULES.winScore * 2 - 1 });
   }
 
   endRound(winnerId, reason) {

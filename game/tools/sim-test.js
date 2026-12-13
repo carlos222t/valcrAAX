@@ -30,13 +30,13 @@ for (let game = 0; game < 6; game++) {
   let steps = 0, lastAtk = null, swapsOk = true;
   while (m.phase !== 'over' && steps < 30 * 60 * 30) {
     m.tick(dt); steps++;
-    if (m.phase === 'buy' && m.round !== lastAtk) { lastAtk = m.round; const exp = (m.round <= 4 || m.round === 9) ? m.firstAttacker : m.opponent(m.firstAttacker).id; if (m.attackerId !== exp) swapsOk = false; }
+    if (m.phase === 'buy' && m.round !== lastAtk) { lastAtk = m.round; const exp = m.round % 2 === 1 ? m.firstAttacker : m.opponent(m.firstAttacker).id; if (m.attackerId !== exp) swapsOk = false; }
   }
   const ends = events.filter(e => e.msg.t === 'round_end' && e.id === 'a').map(e => e.msg.reason);
   ends.forEach(r => reasons[r] = (reasons[r] || 0) + 1);
   rounds += ends.length; totalTime += steps * dt;
   check(m.phase === 'over', `game ${game} finished`);
-  check(swapsOk, 'sides: rounds 1-4, swap for 5-8, round 9 = first sides');
+  check(swapsOk, 'sides swap every round');
   check([...m.players.values()].some(p => p.score === 5), 'winner reached 5 rounds');
   check(ends.length >= 5 && ends.length <= 9, `5-9 rounds per match (got ${ends.length})`);
   const resp = events.filter(e => e.msg.t === 'respawn').length;

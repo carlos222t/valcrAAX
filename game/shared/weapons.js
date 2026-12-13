@@ -79,7 +79,7 @@ export const ABILITY_RECHARGE = 15; // seconds until a used charge comes back
 export const RULES = {
   hp: 150, lives: 3, buyTime: 20, roundTime: 100, plantTime: 4, coreTime: 45, defuseTime: 7, defuseCheckpoint: 3.5,
   roundEndTime: 5, plantRadius: 0, defuseRadius: 1.6,
-  winScore: 5, halfRounds: 4, respawnDelay: 2, // first to 5 round wins; sides swap after round 4; round 9 = sudden death
+  winScore: 5, respawnDelay: 2, // first to 5 round wins; sides swap every round; round 9 (4-4) = sudden death
 };
 
 export const KNIFE_SPEED = 1.15; // run 15% faster with the knife out
