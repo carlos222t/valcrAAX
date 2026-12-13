@@ -19,6 +19,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 const ROUTES = [
   ['/play/', path.join(__dirname, 'public')],
   ['/shared/', path.join(__dirname, 'shared')],
+  ['/server/', path.join(__dirname, 'server')],
   ['/lib/three/', path.join(__dirname, 'node_modules', 'three', 'build')],
   ['/', path.join(__dirname, '..')], // the existing main menu (index.html, icon.png)
 ];
@@ -31,7 +32,7 @@ function serveFile(res, file) {
 }
 const server = http.createServer((req, res) => {
   const url = decodeURIComponent((req.url || '/').split('?')[0]);
-  if (url === '/play') { res.writeHead(302, { Location: '/play/' }); res.end(); return; }
+  if (url === '/play' || (url === '/' && !fs.existsSync(path.join(__dirname, '..', 'index.html')))) { res.writeHead(302, { Location: '/play/' }); res.end(); return; }
   if (url === '/health') { res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }); res.end('{"ok":true}'); return; }
   for (const [prefix, dir] of ROUTES) {
     if (!url.startsWith(prefix)) continue;

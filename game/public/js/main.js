@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { PLAYER, BOUNDS, BOXES, SITES, SETUP_LIMIT, stepPlayer, dirFromYawPitch, raycastWorld, siteAt } from '/shared/map.js';
 import { WEAPONS, PRIMARIES, ABILITIES, RULES, GAME_TO_MENU, KNIFE_SPEED } from '/shared/weapons.js';
 import { Sound } from './audio.js';
+import { createLocalSocket } from './local.js';
 import * as M from './models.js';
 const GUN_SCOPES = M.GUN_SCOPES;
 import { setWaterLevel, setupHands, animateHands, knifeDrawStyle, knifeDrawPose, knifeInspectPose, buildArm, setHandsFrozen } from './reloadanim.js';
@@ -205,7 +206,10 @@ function connect(mode, code) {
   const name = $('name').value.trim() || 'Player';
   writeJSON('valcrux.name', name);
   $('lobbyMsg').textContent = 'Connecting…';
-  try { ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`); }
+  const cfg = window.VALCRUX_CONFIG || { online: true, server: '' };
+  if (mode !== 'practice' && !cfg.online) { $('lobbyMsg').textContent = 'Online play is not set up on this site yet. Try Practice vs Bot.'; return; }
+  const url = cfg.server || `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`;
+  try { ws = mode === 'practice' ? createLocalSocket() : new WebSocket(url); }
   catch { $('lobbyMsg').textContent = 'Could not reach the game server.'; return; }
   ws.onopen = () => {
     const lo = { primary: startPrimary, guns: custom, crosshair };

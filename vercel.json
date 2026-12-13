@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "installCommand": "npm ci --prefix game",
+  "buildCommand": "node game/tools/build.js",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [{ "source": "/", "destination": "/play/", "permanent": false }]
+}
