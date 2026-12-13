@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "npm ci --prefix game",
+  "installCommand": "cd game && npm ci",
   "buildCommand": "node game/tools/build.js",
   "outputDirectory": "dist",
   "trailingSlash": true,
